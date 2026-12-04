@@ -1,0 +1,9 @@
+#!/bin/bash
+DIR="$(cd "$(dirname "$0")/../Resources" && pwd)"
+export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+if ! command -v python3 >/dev/null 2>&1; then
+  osascript -e 'display dialog "Photo Import needs Python 3. Open Terminal and run: xcode-select --install" buttons {"OK"}'
+  exit 1
+fi
+mkdir -p "$HOME/Library/Logs"
+exec python3 "$DIR/ingest.py" >> "$HOME/Library/Logs/PhotoIngest.log" 2>&1
